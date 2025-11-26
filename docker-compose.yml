@@ -12,6 +12,18 @@ services:
     networks:
       - aspera-network
 
+  tg-bot:
+    build: .
+    container_name: tg-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    command: ["python", "bot.py"]
+    volumes:
+      - ./data:/app/data
+    networks:
+      - aspera-network
+
 networks:
   aspera-network:
     external: true

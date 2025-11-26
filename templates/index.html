@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Telegram Profile Gifts</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            
+
+            <div class="profile-info">
+                <div class="avatar" id="avatar">🎁</div>
+                <div class="profile-title">
+                    <span id="profileName">Загрузка...</span>
+                    <span class="premium-star">★</span>
+                </div>
+                <div class="profile-status" id="giftCountSubtitle">0 подарков</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <!--<div class="tab">Публикации</div>-->
+            <div class="tab active">Подарки</div>
+            <!--<div class="tab">Архив</div>-->
+        </div>
+
+        <!-- Sub Header / Filter -->
+        <div class="subheader">
+            <div class="subheader-left">
+                <span class="filter-chip">Все подарки</span>
+                <span class="gift-counter-row">
+                    <span class="gift-icon-small">🎁</span> 
+                    <span id="nftCount">0</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- NFT Grid -->
+        <div class="nft-section">
+            <div class="loading" id="loadingState">
+                <div class="spinner"></div>
+            </div>
+
+            <div class="nft-grid" id="nftGrid" style="display: none;">
+                <!-- Cards will be injected here -->
+            </div>
+
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">🎁</div>
+                <div class="empty-title">Пока нет подарков</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fixed Bottom Button -->
+    <!--<div class="bottom-bar">
+        <button class="main-action-button" onclick="tg.showAlert('Функция отправки в разработке')">
+            Отправить подарки друзьям
+        </button>
+    </div>-->
+
+    <!-- Modal (Detail View) -->
+    <div class="modal" id="giftModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-handle"></div>
+            <div class="modal-close-btn" id="modalClose">✕</div>
+            
+            <div class="modal-image-container">
+                <img id="modalImage" src="" alt="Gift">
+                <div class="modal-lottie-placeholder" id="lottiePlaceholder"></div>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-header-row">
+                    <h2 id="modalTitle">Gift Name</h2>
+                    <span class="modal-counter" id="modalSerial">#123</span>
+                </div>
+                <div class="modal-collection" id="modalCollection">Collection Name</div>
+                
+                <div class="table-info">
+                    <div class="table-row">
+                        <span>Редкость</span>
+                        <span id="modalRarity" class="highlight-text">-</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Стоимость</span>
+                        <span id="modalValue" class="highlight-text">-</span>
+                    </div>
+                </div>
+
+                <button class="modal-main-btn" id="modalOpenLink">
+                    Показать в чате
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        const API_BASE_URL = window.location.origin;
+        
+        function initApp() {
+            tg.ready();
+            tg.expand();
+            // Устанавливаем цвета хедера под тему
+            tg.setHeaderColor(tg.themeParams.bg_color || '#000000');
+            tg.setBackgroundColor(tg.themeParams.bg_color || '#000000');
+
+            loadProfile();
+            loadGiftsFromAPI();
+            initModal();
+        }
+
+        async function loadProfile() {
+            // Имитация данных профиля, если API нет
+            const user = tg.initDataUnsafe.user;
+            if (user) {
+                document.getElementById('profileName').textContent = user.first_name + (user.last_name ? ' ' + user.last_name : '');
+                if (user.photo_url) {
+                    document.getElementById('avatar').innerHTML = `<img src="${user.photo_url}" alt="Avatar">`;
+                }
+            } else {
+                // Fallback для теста в браузере
+                document.getElementById('profileName').textContent = "Джордж";
+            }
+        }
+
+        async function loadGiftsFromAPI() {
+            const loadingState = document.getElementById('loadingState');
+            const nftGrid = document.getElementById('nftGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            try {
+                // Здесь ваш реальный fetch запрос
+                const response = await fetch(`${API_BASE_URL}/api/gifts`);
+                const data = await response.json();
+
+                loadingState.style.display = 'none';
+
+                if (!data.success || !data.gifts || data.gifts.length === 0) {
+                    emptyState.style.display = 'flex';
+                    return;
+                }
+
+                updateStats(data.gifts.length);
+                displayGifts(data.gifts);
+
+            } catch (error) {
+                console.error(error);
+                loadingState.style.display = 'none';
+                // Для демо показываем фейковые данные если API упал
+                const demoGifts = [
+                    { name: "Red Rose", image: "https://cdn-icons-png.flaticon.com/512/744/744546.png", badge: "1 из 10K", collection: "Valentine", value: "100 TON" },
+                    { name: "Blue Star", image: "https://cdn-icons-png.flaticon.com/512/616/616490.png", badge: "NEW", collection: "Stars", value: "50 TON" },
+                    { name: "Cake", image: "https://cdn-icons-png.flaticon.com/512/2682/2682458.png", badge: "", collection: "Birthday", value: "10 TON" },
+                    { name: "Teddy", image: "https://cdn-icons-png.flaticon.com/512/4741/4741988.png", badge: "Rare", collection: "Toys", value: "500 TON" },
+                ];
+                displayGifts(demoGifts);
+                updateStats(demoGifts.length);
+            }
+        }
+
+        function displayGifts(gifts) {
+            const nftGrid = document.getElementById('nftGrid');
+            nftGrid.style.display = 'grid';
+            nftGrid.innerHTML = '';
+
+            gifts.forEach(gift => {
+                const card = document.createElement('div');
+                card.className = 'nft-card';
+                
+                // Бейдж показываем только если он есть
+                const badgeHtml = gift.badge 
+                    ? `<div class="card-badge">${gift.badge}</div>` 
+                    : '';
+
+                card.innerHTML = `
+                    <div class="card-image-wrapper">
+                        <img src="${gift.image}" alt="${gift.name}" loading="lazy">
+                    </div>
+                    ${badgeHtml}
+                `;
+
+                card.addEventListener('click', () => openModal(gift));
+                nftGrid.appendChild(card);
+            });
+        }
+
+        function updateStats(count) {
+            document.getElementById('nftCount').textContent = count;
+            // Склонение слова "подарки" можно добавить отдельно
+            document.getElementById('giftCountSubtitle').textContent = `${count} подарка`;
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('giftModal');
+        const overlay = modal.querySelector('.modal-overlay');
+        const closeBtn = document.getElementById('modalClose');
+
+        function initModal() {
+            overlay.addEventListener('click', closeModal);
+            closeBtn.addEventListener('click', closeModal);
+        }
+
+        function openModal(gift) {
+            document.getElementById('modalImage').src = gift.image;
+            document.getElementById('modalTitle').textContent = gift.name;
+            document.getElementById('modalCollection').textContent = gift.collection;
+            document.getElementById('modalValue').textContent = gift.value || 'Бесценно';
+            document.getElementById('modalRarity').textContent = gift.badge || 'Обычный';
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Block scroll
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        initApp();
+    </script>
+</body>
+</html>

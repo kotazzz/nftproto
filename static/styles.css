@@ -1,0 +1,422 @@
+:root {
+    --tg-theme-bg-color: #000000;
+    --tg-theme-text-color: #ffffff;
+    --tg-theme-hint-color: #8b8b8d;
+    --tg-theme-link-color: #3390ec;
+    --tg-theme-button-color: #3390ec;
+    --tg-theme-button-text-color: #ffffff;
+    --tg-theme-secondary-bg-color: #1c1c1d;
+    --card-bg-color: #1c1c1d; /* Цвет карточек как в ТГ */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--tg-theme-bg-color);
+    color: var(--tg-theme-text-color);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    padding-bottom: 80px; /* Место под кнопку снизу */
+}
+
+/* Header */
+.profile-header {
+    padding: 12px 16px 20px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--tg-theme-link-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 16px;
+    padding: 4px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.profile-info {
+    text-align: center;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-title {
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.premium-star {
+    color: #8774e1; /* Цвет премиум звезды */
+    font-size: 18px;
+}
+
+.profile-status {
+    color: var(--tg-theme-hint-color);
+    font-size: 15px;
+}
+
+/* Tabs */
+.tabs-container {
+    display: flex;
+    padding: 0 16px;
+    border-bottom: 0.5px solid rgba(128, 128, 128, 0.2);
+    margin-bottom: 16px;
+}
+
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 12px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--tg-theme-hint-color);
+    position: relative;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.tab.active {
+    color: var(--tg-theme-link-color); /* Или белый для ТГ стиля */
+    color: var(--tg-theme-text-color);
+    border-bottom: 2px solid var(--tg-theme-link-color);
+}
+
+/* Subheader / Controls */
+.subheader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px 12px;
+}
+
+.subheader-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-chip {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.gift-counter-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--tg-theme-hint-color);
+    font-size: 14px;
+}
+
+.add-collection {
+    color: var(--tg-theme-link-color);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Grid */
+.nft-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px; /* Очень маленький отступ как в ТГ */
+    padding: 0 4px;
+}
+
+.nft-card {
+    background-color: var(--card-bg-color);
+    aspect-ratio: 1; /* Делает карточку квадратной */
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-image-wrapper {
+    width: 70%;
+    height: 70%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nft-card img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+}
+
+.card-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+    color: white;
+}
+
+/* Empty State */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-title {
+    font-size: 16px;
+    color: var(--tg-theme-hint-color);
+}
+
+/* Loading */
+.loading {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+.spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid rgba(255,255,255,0.1);
+    border-top-color: var(--tg-theme-link-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { to {transform: rotate(360deg);} }
+
+/* Fixed Bottom Button */
+.bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(30, 30, 30, 0.85); /* Полупрозрачный фон */
+    backdrop-filter: blur(10px);
+    padding: 12px 16px 24px; /* Учитываем Safe Area */
+    z-index: 10;
+    border-top: 0.5px solid rgba(255,255,255,0.1);
+}
+
+.main-action-button {
+    width: 100%;
+    background-color: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.main-action-button:active {
+    opacity: 0.8;
+}
+
+/* Modal / Bottom Sheet Style */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    display: none;
+    align-items: flex-end; /* Sheet at bottom */
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    animation: fade-in 0.2s;
+}
+
+.modal-content {
+    background: var(--tg-theme-secondary-bg-color);
+    width: 100%;
+    max-width: 500px;
+    border-radius: 16px 16px 0 0;
+    position: relative;
+    z-index: 2;
+    padding: 24px 16px 40px;
+    animation: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-handle {
+    width: 40px;
+    height: 4px;
+    background: rgba(128, 128, 128, 0.4);
+    border-radius: 2px;
+    margin: -10px auto 20px;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 30px;
+    height: 30px;
+    background: rgba(128,128,128,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.modal-image-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.modal-image-container img {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(51, 144, 236, 0.3)); /* Свечение */
+}
+
+.modal-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.modal-header-row h2 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.modal-counter {
+    color: var(--tg-theme-hint-color);
+    font-size: 14px;
+}
+
+.modal-collection {
+    color: var(--tg-theme-link-color);
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.table-info {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 0 16px;
+    margin-bottom: 24px;
+}
+
+.table-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 0.5px solid rgba(128, 128, 128, 0.2);
+    font-size: 15px;
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+.table-row span:first-child {
+    color: var(--tg-theme-hint-color);
+}
+
+.highlight-text {
+    font-weight: 500;
+}
+
+.modal-main-btn {
+    width: 100%;
+    background: var(--tg-theme-button-color);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@keyframes slide-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
